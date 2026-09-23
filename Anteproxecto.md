@@ -24,6 +24,16 @@
 > Explica da mellor forma posible de en que consiste o proxecto é que ferramentas e linguaxes de programación empregarás.
 
 ## 1- Descrición do proxecto
+O proxecto consiste nunha páxina web onde os clientes que se van a casar consultan distintas empresas para encargar unha voda. As empresas terán un historial de vodas 
+realizadas con anterioridade e con fotos e videos desas mesmas.
+
+Este proxecto consiste en realizar unha paxina web para que os clientes miren distintas empresas e decidan quen quere que realize a súa voda.
+Esto abre unha oportunidade de negocio na cal as empresas que queran vender a súa función como organizadores poden pagar unha cuota mensual ou anual para acceder a beneficios como poden ser número maior de fotos e videos que poden publicar no seu perfil e ter máis visibilidade.
+
+As tecnoloxías que empregaranse serán:
+1. Frontend: Aquí tanto HTML, CSS e JavaScrpit para mostar todo de unha forma tanto dinámica como adaptada a cada pantalla(móbiles, tablet e ordenadores) e intuitivo para as persoas.
+2. Backend: Aquí sería PHP para rexistrar os usuarios e realizar a compra do servicio de vodas.
+3. Base de datos: Para finalizar a base de datos é de Mysql para gardar os datos das empresas e usuarios que empregan esta aplicación. 
 
 > _EXPLICACIÓN_: Realiza unha breve descrición do anteproxecto.Resalta o fundamental *coas túas propias palabras\*\*. Utiliza unha linguaxe correcta, *pero natural\*\*, que o entenda todo o mundo, mesmo e en especial, as persoas que non teñan un coñecemento técnico avanzado. Pode ser un estracto ou resumo de apartados que xa contemples noutros ficheiros.
 >
@@ -39,9 +49,19 @@
 
 ### 2.1- Idea de negocio
 
+O proxecto é unha páxina na cal unhas persoas contratan servicios nupciais e poden saber o número de vodas que realizaron previamente e imaxes destas que realizasen.
+O valor engadido que ten se trata de que se pode xestionar todo de forma online e ademais mostra probas de traballos previos.
+
 > _EXPLICACIÓN_: Define o producto central, o valor engadido e a utilidade. Se se ogrecen productos aumentados, indicalo tamén.
 
 ### 2.2- Xustificación da idea
+
+O motivo de porqué facer este proxecto é pola dificultade de encontrar ás persoas adecuadas para realizar algo tan importante como unha voda. O que se busca é facilitar o máximo posible encontrar aos adecuados no menor tempo necesario e de forma cómoda saber toda a  información dos encargados deste servicio e empregar unicamente un lugar para realizar todos os trámites.
+
+#### DAFO
+
+
+
 
 > _EXPLICACIÓN_: Neste apartado incluirase a información necesaria para xustificar a realización do proxecto. Debe indicarse como xurdiu a idea do proxecto, que obxectivo se persegue coa súa posta en marcha e/ou que problema vai resolver.
 >
@@ -57,6 +77,13 @@
 
 ### 2.3- Segmento de clientes
 
+Esto vai dirixido a persoas que se casan e as empresas que organizan estas vodas, en principio vai dirixido a persoas de España unicamente.
+
+A segemntación sería:
+1. Usuarios: Persoas entre 20 e 45 anos principalmente, que son os que se van a querer casar con outra persoa(non necesarimante usuario). O número estimado é entre 160 mil e 180 mil vodas anuais. 
+2. Clientes: Empresas que organizan estes eventos e a cantidade de cliente se pode estimar que se 50 000 están na actual páxina de webs utilizada(Bodas.net) para as vodas ese sería a cantidade de posibles proveedores que realizan vodas ou participan dalgunha forma.
+
+
 > _EXPLICACIÓN_: Neste apartado debes indicar a quen irá dirixido o negocio, os potenciales clientes, respostando as seguinte pregunta: ¿A quen está dirixido?
 >
 > Debes:
@@ -66,9 +93,14 @@
 
 ### 2.4- Competencia
 
+O competidor é Bodas.net con o maior de número de proveedores e usuairos que empregan esta, tendo aproximadamente 50 000 clientes(proveedores) en España e 800 000 en todo o mundo xa que traballan en varios paises.
+A maior diferencia que temos é que podemos consultar o número de vodas realizadas por todo os que contraten calquera servicio como son: fotógrafos, decoradores e lugares nos cales se realizan estas vodas.
+
 > _EXPLICACIÓN_: Neste apartado deberase indicar que outras empresas operan no mercado. Que cota de mercado teñen e como están posicionadas. Existencia de productos/servizos substitutivos. Como están posicionados.
 
 ### 2.5- Proposta de valor
+
+Se diferencia en que toda a páxina vai de forma fluida e con información real de todas as vodas que se realicen mostrando mínimo unha imaxe ou video por cada voda verificada que se realizase. Con precios algo máis asequibles para os proveedores que realizan estas ceremonias, sendo este o motivo principal para que decidan comprar este servicio de subscripción.
 
 > _EXPLICACIÓN_: **Apartado fundamental.**
 >
@@ -79,13 +111,28 @@
 
 ### 2.6- Forma xurídica
 
+
+
 > _EXPLICACIÓN_: Neste apartado deberedes indicar a forma xurídica: autónomo, soc. Cooperativa, SL,.. Explicando (nun par de frases) por que escolledes esta forma
 
 ### 2.7- Investimentos
 
+Non necesitarase un local, xa que se pode realizar todo de forma online. 
+Necesitamos inicialmente:
+1. Equipos informáticos
+
+
 > _EXPLICACIÓN_: Neste apartado idicaremos o investimentos, aínda que sexa, só unha enumeración de todo o que necesitan (locais, infraestruturas, equipos, suministros, mobiliario...) cuantificando cada elemento.
 
 #### 2.7.1- Custos
+
+Custos fixos mensuais:
+  1. Servidor de almacenamiento dos datos
+  2. O dominio da web
+  3. 
+
+Custos variables:
+ 1. 
 
 > > _EXPLICACIÓN_: Neste apartado idicaremos o invertimento
 >
@@ -94,11 +141,25 @@
 
 #### 2.7.2- Ingresos
 
+1. Sen subscripción: Tendo como limite un total de 3 fotos por traballo. Non ten acceso a publicar videos.
+2. Subscripcion Básica Mensual: Límite de 5 fotos por voda e posibilidade de subir un único video de máximo 30 segundos. __30 €/mes__
+3. Subscripcion Básica Anual: Igual que la básica mensual pero con un desconto de 25%. __270 €/ano__
+4. Subscripcion Pro Mensual: Límite de 25 fotos por voda e posibilidade de subir un único video de máximo 8 minutos. Ser o primer resultado que aparezca cando se busca algo. __150 €/mes__
+5. Subscripcion Pro Anual: Igual que la pro mensual pero con un desconto de 25%. __1350 €/ano__
+
+Prevision de ventas realizadas no ano 1:
+- Os 3 meses inicias: __300 €/mes__
+- Os no 6º mes: __1100 €/mes__
+- Ventas ao finaliza o primeiro ano: __2200 €/mes__
+- Ventas anuais: __13 000 €/ano__
+
 > _EXPLICACIÓN_: Neste apartado indicarase unha previsión de ventas e unha política de prezos. Isto implicar apuntar unha previsión de ventas e unha política de prezos.
 
 ### 2.8- Viabilidade
 
 #### 2.8.1- Viabilidade técnica
+
+Si que é viable xa que se trata de algo que non debería de dar moitos problemas técnicos pero que se producense moitas incidencias nos meses  iniciais podería haber un riesgo por non ter os beneficios para cubrir calquer problema como que a base de datos coa que traballasemos tenga que cerrar e non poida gardar os datos dos usuarios e clientes que tengamos, e desta forma non poder cambiar todo a outro lugar que necesitemos pasando toda a información.
 
 > _EXPLICACIÓN_: Neste subapartado deberás defender tendo en conta os datos xa aportados, a viabilidade da realización do proyecto.
 > Evidentemente, para poder xustificar a viabilidade económica do proyecto deberás ter en conta os ingresos. **Ainda que está na parte de empresa, este apartado é interesante dende o punto de vista técnico**
@@ -107,6 +168,8 @@
 > - Existe algún impedimento técnico que dificulte o proceso produtivo?
 
 #### 2.8.2 - Viabilidade económica
+
+Se 10(Número aún por ver) empresas contrata o servicio básico mensual poderemos cubrir os custos sen ningún tipo de problema e se ademais algunha contrata este servicio a maiores ou o servicio mensual pro son beneficios a partir dese punto.
 
 > _EXPLICACIÓN_: Neste subapartado deberás defender con datos a viabilidade da realización do proyecto, para elo debes indicar os custos e investimentos:
 
