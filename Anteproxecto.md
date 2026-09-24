@@ -59,7 +59,10 @@ O valor engadido que ten se trata de que se pode xestionar todo de forma online 
 O motivo de porqué facer este proxecto é pola dificultade de encontrar ás persoas adecuadas para realizar algo tan importante como unha voda. O que se busca é facilitar o máximo posible encontrar aos adecuados no menor tempo necesario e de forma cómoda saber toda a  información dos encargados deste servicio e empregar unicamente un lugar para realizar todos os trámites.
 
 #### DAFO
-
+1. __Debilidades__: Nova empresa sen estar consolidada e necesidade de terceiros para captar a atención dos usuarios.
+2. __Amenzas__: Competencia con Bodas.net páxina cun gran número de usuarios e empresas que traballan con ela.
+3. __Fortalezas__: Non hai un local físico, prezos máis baratos para os clientes que queran chamar a atención de persoas que se casen.
+4. __Oportunidades__: Persoas que non queran gastar tanto nunha subscrición e ao ter menos empresas todas terán inicialmente menos competidores. Ademais de que se mostran todos os traballos previos realizados por estes.
 
 
 
@@ -100,7 +103,7 @@ A maior diferencia que temos é que podemos consultar o número de vodas realiza
 
 ### 2.5- Proposta de valor
 
-Se diferencia en que toda a páxina vai de forma fluida e con información real de todas as vodas que se realicen mostrando mínimo unha imaxe ou video por cada voda verificada que se realizase. Con precios algo máis asequibles para os proveedores que realizan estas ceremonias, sendo este o motivo principal para que decidan comprar este servicio de subscripción.
+Se diferencia en que toda a páxina vai de forma fluida e con información real de todas as vodas que se realicen mostrando mínimo unha imaxe ou video por cada voda verificada que se realizase. Con precios algo máis asequibles para os proveedores que realizan estas ceremonias, sendo este o motivo principal para que decidan comprar este servicio de subscrición.
 
 > _EXPLICACIÓN_: **Apartado fundamental.**
 >
@@ -111,7 +114,9 @@ Se diferencia en que toda a páxina vai de forma fluida e con información real 
 
 ### 2.6- Forma xurídica
 
-
+A decisión foi a de unha SL(Socieadade Limitada), un dos motivos e para protexer o patrimonio das debedas que se poidan dar con terceiros.
+Outra das razóns é porque da unha boa imaxe comercial e desta forma poden aparecer máis socios e incluso clientes(empresas dedicadas a facer algo nas vodas).
+Gracias a ley "Crea e crece" se pode iniciar con 1€, aunque se destina o 20% do beneficio a reserva legal ata alcanzar os 3 000€ xunto o capital social.
 
 > _EXPLICACIÓN_: Neste apartado deberedes indicar a forma xurídica: autónomo, soc. Cooperativa, SL,.. Explicando (nun par de frases) por que escolledes esta forma
 
@@ -119,7 +124,9 @@ Se diferencia en que toda a páxina vai de forma fluida e con información real 
 
 Non necesitarase un local, xa que se pode realizar todo de forma online. 
 Necesitamos inicialmente:
-1. Equipos informáticos
+1. Equipos informáticos: __1 400 €__
+2. Mobiliario ergonómico: __140 €__
+3. Rexistro da marca: __128 €__
 
 
 > _EXPLICACIÓN_: Neste apartado idicaremos o investimentos, aínda que sexa, só unha enumeración de todo o que necesitan (locais, infraestruturas, equipos, suministros, mobiliario...) cuantificando cada elemento.
@@ -127,12 +134,19 @@ Necesitamos inicialmente:
 #### 2.7.1- Custos
 
 Custos fixos mensuais:
-  1. Servidor de almacenamiento dos datos
-  2. O dominio da web
-  3. 
+  1. Servidor web e alamacenamiento na nube: __50€/mes__
+  2. O dominio da web: __5€/mes__
+  3. Cuota de Administrador da SL: __300€/mes__
+  4. Licencias de software: __14€/mes__
+  5. Marketing dixital: __300€/mes__
+  6. Xestoría: __100€/mes__
+
+__Custos Totais Mensuais: 769€/mes__
 
 Custos variables:
- 1. 
+ 1. IVA:21%
+ 2. Imposto Sociedades: 15% nos primeiros 2 anos do beneficio neto.
+ 3. Comisión por cada subscrición : 1.5%
 
 > > _EXPLICACIÓN_: Neste apartado idicaremos o invertimento
 >
@@ -141,17 +155,17 @@ Custos variables:
 
 #### 2.7.2- Ingresos
 
-1. Sen subscripción: Tendo como limite un total de 3 fotos por traballo. Non ten acceso a publicar videos.
-2. Subscripcion Básica Mensual: Límite de 5 fotos por voda e posibilidade de subir un único video de máximo 30 segundos. __30 €/mes__
-3. Subscripcion Básica Anual: Igual que la básica mensual pero con un desconto de 25%. __270 €/ano__
-4. Subscripcion Pro Mensual: Límite de 25 fotos por voda e posibilidade de subir un único video de máximo 8 minutos. Ser o primer resultado que aparezca cando se busca algo. __150 €/mes__
-5. Subscripcion Pro Anual: Igual que la pro mensual pero con un desconto de 25%. __1350 €/ano__
+1. Sen subscrición: Tendo como limite un total de 3 fotos por traballo. Non ten acceso a publicar videos.
+2. Subscrición Básica Mensual: Límite de 5 fotos por voda e posibilidade de subir un único video de máximo 30 segundos. __30 €/mes__
+3. Subscrición Básica Anual: Igual que a básica mensual pero con un desconto de 25%. __270 €/ano__
+4. Subscrición Pro Mensual: Límite de 25 fotos por voda e posibilidade de subir un único video de máximo 8 minutos. Ser o primeiro resultado que aparezca cando se busca algo. __150 €/mes__
+5. Subscrición Pro Anual: Igual que a pro mensual pero con un desconto de 25%. __1350 €/ano__
 
 Prevision de ventas realizadas no ano 1:
 - Os 3 meses inicias: __300 €/mes__
-- Os no 6º mes: __1100 €/mes__
-- Ventas ao finaliza o primeiro ano: __2200 €/mes__
-- Ventas anuais: __13 000 €/ano__
+- Os no 6º mes: __1200 €/mes__
+- Ventas ao finalizar o primeiro ano: __2100 €/mes__
+- Ventas anuais: __14 000 €/ano__
 
 > _EXPLICACIÓN_: Neste apartado indicarase unha previsión de ventas e unha política de prezos. Isto implicar apuntar unha previsión de ventas e unha política de prezos.
 
@@ -159,7 +173,8 @@ Prevision de ventas realizadas no ano 1:
 
 #### 2.8.1- Viabilidade técnica
 
-Si que é viable xa que se trata de algo que non debería de dar moitos problemas técnicos pero que se producense moitas incidencias nos meses  iniciais podería haber un riesgo por non ter os beneficios para cubrir calquer problema como que a base de datos coa que traballasemos tenga que cerrar e non poida gardar os datos dos usuarios e clientes que tengamos, e desta forma non poder cambiar todo a outro lugar que necesitemos pasando toda a información.
+Si que é viable xa que se trata de algo que non debería de dar moitos problemas técnicos que non require dun nivel de complexidade alto que poida chegar a dar errores.
+Ante calquera problema de datos que ocurra de que se eliminase a información tendo copias de seguridade de forma regular, non se deberían de dar demasiados problemas.
 
 > _EXPLICACIÓN_: Neste subapartado deberás defender tendo en conta os datos xa aportados, a viabilidade da realización do proyecto.
 > Evidentemente, para poder xustificar a viabilidade económica do proyecto deberás ter en conta os ingresos. **Ainda que está na parte de empresa, este apartado é interesante dende o punto de vista técnico**
@@ -169,17 +184,25 @@ Si que é viable xa que se trata de algo que non debería de dar moitos problema
 
 #### 2.8.2 - Viabilidade económica
 
-Se 10(Número aún por ver) empresas contrata o servicio básico mensual poderemos cubrir os custos sen ningún tipo de problema e se ademais algunha contrata este servicio a maiores ou o servicio mensual pro son beneficios a partir dese punto.
+Se 27 empresas contrata o servicio básico mensual ou 6 contratan a subscrición pro poderemos cubrir os custos sen ningún tipo de problema e a partir deste punto calquera subscrición a maiores xa daría beneficios.
 
 > _EXPLICACIÓN_: Neste subapartado deberás defender con datos a viabilidade da realización do proyecto, para elo debes indicar os custos e investimentos:
 
 #### 2.8.3- Conclusión
+
+O proxecto é completamente viable superando os beneficios no ano 1 aos custos que ten, o investimento inicial oa carecer dun local físico reduce e sendo un investimento total de 1668 €.
+As perdas dos primeiros meses poden chegar a cubrirse con o Kit dixital para os equipos informáticose con algún prestamo de xovenes emprendedores supliría o problema dos meses iniciais.
 
 > - É viable?
 > - Os beneficios do proxecto son superiores aos costes?
 > - As perdas poden cubrirse vía financiamento (por parte da administración pública, con subvencións, etc)?
 
 ## 3- Requirimentos técnicos
+
+__Para Infraestructuras__:Necesitaremos un dominio web como poder ser ".com" ou ".gal" , un servidor web para PHP , unha base de datos onde xestionar os datos e con copias de seguridades.
+
+__Para Backend__: Usarase PHP para protexer dos ataques á base de datos mediante inxección SQL, para o hash das contrasinais e xestións dos usuarios.
+__Para Frontend__: Se empregará tanto HTML5 e JavaScript, combinado con CSS para o diseño da páxina.
 
 > _EXPLICACIÓN_: Descrición dos medios materiais e das tecnoloxías necesarias que se usarán para desenvolver o proxecto incluíndo as linguaxes de programación frontend e backend, técnicas, librerías, bases de datos, servizos usados, servidores, API’s, etc.
 >
@@ -188,6 +211,30 @@ Se 10(Número aún por ver) empresas contrata o servicio básico mensual poderem
 > - **Frontend:** tecnoloxías usadas
 
 ## 4- Planificación
+
+```mermaid
+gantt
+    title Planificación do Proxecto
+    dateFormat  YYYY-MM-DD
+    axisFormat  Semana %W
+
+    section Estudo Preliminar
+    Investigación e viabilidade           :a1, 2026-10-01, 7d
+
+    section Análise
+    Requirimentos e casos de uso          :a2, after a1, 5d
+
+    section Deseño
+    Deseño da Base de datos               :a3, after a2, 5d
+    Deseño visual da páxina               :a4, after a3, 3d
+
+    section Codificación e Probas
+    Estrutura BD e Backend base           :a5, after a4, 7d
+    Usuarios e clientes funcionais        :a6, after a5, 5d
+    Realización dos pagos                 :a7, after a6, 3d
+    Probas, seguridade e optimización     :a8, after a7, 4d
+    Despregamento da páxina               :a9, after a8, 2d
+```
 
 > _EXPLICACIÓN_: Inclúe un calendario co tempo estimado a adicar a cada fase do proxecto.
 >
