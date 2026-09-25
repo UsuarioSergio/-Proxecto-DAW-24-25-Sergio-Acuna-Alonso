@@ -219,21 +219,21 @@ gantt
     axisFormat  Semana %W
 
     section Estudo Preliminar
-    Investigación e viabilidade           :a1, 2026-10-01, 7d
+    Investigación e viabilidade           :a1, 2026-10-01, 2d
 
     section Análise
-    Requirimentos e casos de uso          :a2, after a1, 5d
+    Requirimentos e casos de uso          :a2, after a1, 7d
 
     section Deseño
-    Deseño da Base de datos               :a3, after a2, 5d
+    Deseño da Base de datos               :a3, after a2, 4d
     Deseño visual da páxina               :a4, after a3, 3d
 
     section Codificación e Probas
     Estrutura BD e Backend base           :a5, after a4, 7d
-    Usuarios e clientes funcionais        :a6, after a5, 5d
+    Usuarios e clientes funcionais        :a6, after a5, 7d
     Realización dos pagos                 :a7, after a6, 3d
     Probas, seguridade e optimización     :a8, after a7, 4d
-    Despregamento da páxina               :a9, after a8, 2d
+    Despregamento da páxina               :a9, after a8, 7d
 ```
 
 > _EXPLICACIÓN_: Inclúe un calendario co tempo estimado a adicar a cada fase do proxecto.
