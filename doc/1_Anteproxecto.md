@@ -5,6 +5,7 @@
   - [2- Empresa](#2--empresa)
     - [2.1- Idea de negocio](#21--idea-de-negocio)
     - [2.2- Xustificación da idea](#22--xustificación-da-idea)
+      - [DAFO](#dafo)
     - [2.3- Segmento de clientes](#23--segmento-de-clientes)
     - [2.4- Competencia](#24--competencia)
     - [2.5- Proposta de valor](#25--proposta-de-valor)
@@ -22,6 +23,7 @@
 > _EXPLICACIÓN_: Este documento será a páxina de explicación de en que consiste o teu proxecto. Coida a súa redacción con todo ou teu mimo. Elimina posteriormente todas as lineas "EXPLICACIÓN" cando creas finalizada a súa redacción.
 > Podes acompañar á redacción deste ficheiro con imaxes, pero non abuses deles.
 > Explica da mellor forma posible de en que consiste o proxecto é que ferramentas e linguaxes de programación empregarás.
+> ESTO Y TODAS LAS EXPLICACIONES BORRALAS!!!!
 
 ## 1- Descrición do proxecto
 O proxecto consiste nunha páxina web onde os clientes que se van a casar consultan distintas empresas para encargar unha voda. As empresas terán un historial de vodas 
@@ -198,9 +200,10 @@ As perdas dos primeiros meses poden chegar a cubrirse con o Kit dixital para os 
 > - As perdas poden cubrirse vía financiamento (por parte da administración pública, con subvencións, etc)?
 
 ## 3- Requirimentos técnicos
-
+> La infraestructura no solamente es el dominio, es que busques un hosting donde alojarías la aplicación web con características suficientes teniendo en cuenta el posble volumen de usuarios simultáneos así como el espacio de almacenamiento disponible. Quiero que indiques el hosting con sus carácterísticas, así como el sistema gestor de BBDD concreto.
 __Para Infraestructuras__:Necesitaremos un dominio web como poder ser ".com" ou ".gal" , un servidor web para PHP , unha base de datos onde xestionar os datos e con copias de seguridades.
 
+> La función del PHP no es proteger los ataques de la BBDD, otra cosa es que realices una implementación con PHP que sea segura. 
 __Para Backend__: Usarase PHP para protexer dos ataques á base de datos mediante inxección SQL, para o hash das contrasinais e xestións dos usuarios.
 __Para Frontend__: Se empregará tanto HTML5 e JavaScript, combinado con CSS para o diseño da páxina.
 

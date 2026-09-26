@@ -61,13 +61,13 @@ Contacto: <sergioacunaalonso2005@gmail.com>
 
 > *EXPLICACIÓN*: Simplemente indexa ordenadamente todo o tey proxecto.
 
-1. [Anteproyecto](doc/Anteproxecto.md)
-2. [Análise](doc/Analise.md)
-3. [Deseño](doc/Deseño.md)
-4. [Codificación e probas](doc/Codificacion_e_probas.md)
-5. [Implantación](doc/Implantación.md)
-6. [Referencias](doc/Referencias.md)
-7. [Incidencias](doc//Incidencias.md)
+1. [Anteproyecto](./doc/1_Anteproxecto.md)
+2. [Análise](./doc/2_Analise.md)
+3. [Deseño](./doc/3_Deseño.md)
+4. [Codificación e probas](./doc/4_Codificacion_e_probas.md)
+5. [Implantación](./doc/Implantación.md)
+6. [Referencias](./doc/Referencias.md)
+7. [Incidencias](./doc//Incidencias.md)
 
 ## Guía de contribución
 
