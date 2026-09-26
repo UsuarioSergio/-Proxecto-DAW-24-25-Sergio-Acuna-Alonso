@@ -1,16 +1,4 @@
-# -Proxecto-DAW-24-25-Sergio-Acuna-Alonso
-
-
-
-
-
-
-
-Por un lado están os clientes que son os proveedores que poden ser tanto diseñadores como fotógrafos por exemplo que estes otorgan uns servicios aos usuarios que son as peroas que se van a casar e contratar estes servicios a traves dá páxina web.
-
-
 # Proxecto fin de ciclo
-
 - [Proxecto fin de ciclo](#proxecto-fin-de-ciclo)
   - [Taboleiro do proyecto](#taboleiro-do-proyecto)
   - [Descrición](#descrición)
@@ -22,12 +10,11 @@ Por un lado están os clientes que son os proveedores que poden ser tanto diseñ
   - [Guía de contribución](#guía-de-contribución)
   - [Links](#links)
 
-> *EXPLICACIÓN*: Este documento será a "*páxina de aterrizaxe*" do teu proxecto. Será ou primeiro que vexan vos que se interesen por el. Cúida a sua redacción con todo ou mimo. Elimina posteriormente todas as lineas "EXPLICACIÓN*" cando creas finalizada a súa redacción.
-> Podes acompañar á redacción deste ficheiro con imaxes ou gifs, pero non abuses deles.
+Por un lado están os clientes que son os proveedores que poden ser tanto diseñadores como fotógrafos por exemplo que estes otorgan uns servicios aos usuarios que son as peroas que se van a casar e contratar estes servicios a traves dá páxina web.
 
 ## Taboleiro do proyecto
 Está en fase de desenrolo.
-> *EXPLICACIÓN:* neste punto indica se o proyecto está en fase de desenrolo ou finalizado.
+> *EXPLICACIÓN:* neste punto indica se o proyecto está en fase de desenrolo ou finalizado. ESTO TIENES QUE QUITARLO, TODAS LAS EXPLICACIONES QUE TIENE EL DOCUMENTO!!!
 
 ## Descrición
 O proxecto consiste nunha páxina web onde os usuarios que se van a casar consultan distintas empresas para encargar unha voda. As empresas terán un historial de vodas realizadas con anterioridade e con fotos e videos desas mesmas.
