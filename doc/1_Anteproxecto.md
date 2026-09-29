@@ -200,12 +200,12 @@ As perdas dos primeiros meses poden chegar a cubrirse con o Kit dixital para os 
 > - As perdas poden cubrirse vía financiamento (por parte da administración pública, con subvencións, etc)?
 
 ## 3- Requirimentos técnicos
-> La infraestructura no solamente es el dominio, es que busques un hosting donde alojarías la aplicación web con características suficientes teniendo en cuenta el posble volumen de usuarios simultáneos así como el espacio de almacenamiento disponible. Quiero que indiques el hosting con sus carácterísticas, así como el sistema gestor de BBDD concreto.
-__Para Infraestructuras__:Necesitaremos un dominio web como poder ser ".com" ou ".gal" , un servidor web para PHP , unha base de datos onde xestionar os datos e con copias de seguridades.
+__Para Infraestrutura__: O dominio web será "arosavodas.es". O hosting que se utilizará é "Hostinger" co plan de Cloud Startup xa que ten 4 núcleos de CPU, 4 GB de RAM cun total de 100 GB de almacenamento. O Sistema Xestor de Base de Datos utilizado será MariaDB un dos motivos é porque ten unha gran escalabilidade, ademais de ser Open Source e ser moi seguro.
 
-> La función del PHP no es proteger los ataques de la BBDD, otra cosa es que realices una implementación con PHP que sea segura. 
-__Para Backend__: Usarase PHP para protexer dos ataques á base de datos mediante inxección SQL, para o hash das contrasinais e xestións dos usuarios.
-__Para Frontend__: Se empregará tanto HTML5 e JavaScript, combinado con CSS para o diseño da páxina.
+__Para Backend__: Usarase PHP para acceder á base de datos e as interaccións con esta serán mediante prepared statements, ten un almacenamento seguro dos contrasinais empregando o hash e xestión de usuarios dunha forma segura.
+
+__Para Frontend__: Empregarase HTML5 para a estrutura da páxina web que sexa o máis organizada posible. Para o deseño empregaremos CSS porque así se pode facer todo tanto visualmente atractivo para todo tipo de pantallas(ordenador, tablet e móbil) como para que sexa accesible para todas as persoas seguindo a WCAG. Por último usarase JavaScript para que a interacción do usuario sexa dinámica e rápida.
+
 
 > _EXPLICACIÓN_: Descrición dos medios materiais e das tecnoloxías necesarias que se usarán para desenvolver o proxecto incluíndo as linguaxes de programación frontend e backend, técnicas, librerías, bases de datos, servizos usados, servidores, API’s, etc.
 >
