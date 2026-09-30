@@ -66,6 +66,21 @@ Se é necesario algún hardware ou software adicional, deberá indicarse.
 
 ## 5- Normativa
 
+A normativa que afecta a "Arosavodas" ten que ver con que opera en España e cos datos persoais que se gardan dos usuarios como son: nome, correos electrónicos, teléfonos, datos dos pagos. 
+A normativa que nos afecta é a seguinte:
+
+__1.Lei Orgánica 3/2018 de Protección de datos Persoais e Garantía dos dereitos dixitais__
+
+__2. Regulamento Xeral da Protección de Datos__
+
+__3. Lei 34/2002 de Servizos da Sociedade da Información e de Comercio Electrónico__
+
+Para cumprir estas leis a web terá no footer a seguinte información para que os usuarios a poidan ver:
+* __Aviso legal__: Para isto se poñerá a información do responsable dos datos persoais da web.
+* __Política de privacidade__: Información dos datos persoais que recopilamos e o uso que facemos destes, a forma coa que conseguimos eses datos tamén aparece ademais de a quen cedemos os datos.
+* __Política de cookies__: Aquí explicamos que son as cookies e o uso que facemos delas no sitio web e incluíndo características destas como o son a súa duración.
+
+
 > *EXPLICACION* Investigarase que normativa vixente afecta ao desenvolvemento do proxecto e de que maneira. O proxecto debe adaptarse ás esixencias legais dos territorios onde vai operar.
 > 
 > Pola natureza dos sistema de información, unha lei que se vai a ter que mencionar de forma obrigatoria é la [Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDPGDD)](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673). O ámbito da LOPDPGDD é nacional. Se a aplicación está pensada para operar a nivel europeo, tamén se debe facer referencia á [General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj). Na documentación debe afirmarse que o proxecto cumpre coa normativa vixente.
