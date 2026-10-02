@@ -27,10 +27,10 @@
 
 ## 1- Descrición do proxecto
 O proxecto consiste nunha páxina web onde os clientes que se van a casar consultan distintas empresas para encargar unha voda. As empresas terán un historial de vodas 
-realizadas con anterioridade e con fotos e videos desas mesmas.
+realizadas con anterioridade e con fotos e vídeos desas mesmas.
 
 Este proxecto consiste en realizar unha paxina web para que os clientes miren distintas empresas e decidan quen quere que realize a súa voda.
-Esto abre unha oportunidade de negocio na cal as empresas que queran vender a súa función como organizadores poden pagar unha cuota mensual ou anual para acceder a beneficios como poden ser número maior de fotos e videos que poden publicar no seu perfil e ter máis visibilidade.
+Isto abre unha oportunidade de negocio na cal as empresas que queran vender a súa función como organizadores poden pagar unha cuota mensual ou anual para acceder a beneficios como poden ser número maior de fotos e vídeos que poden publicar no seu perfil e ter máis visibilidade.
 
 As tecnoloxías que empregaranse serán:
 1. Frontend: Aquí tanto HTML, CSS e JavaScrpit para mostar todo de unha forma tanto dinámica como adaptada a cada pantalla(móbiles, tablet e ordenadores) e intuitivo para as persoas.
@@ -51,8 +51,18 @@ As tecnoloxías que empregaranse serán:
 
 ### 2.1- Idea de negocio
 
-O proxecto é unha páxina na cal unhas persoas contratan servicios nupciais e poden saber o número de vodas que realizaron previamente e imaxes destas que realizasen.
-O valor engadido que ten se trata de que se pode xestionar todo de forma online e ademais mostra probas de traballos previos.
+O proxecto é unha páxina web chamada "Arosa Vodas" na cal unhas persoas(usuarios que se van casar), a través de empresas(os encargados de distribuir os servizos como pode ser: fotógrafos, floristas, decoradores ou os que ofrecen os lugares para casar) contratan servizos nupciais que ofrecen e e poden saber o número de vodas que realizaron previamente e imaxes destas que realizasen, pola protección de datos estarían obrigados a comentar o uso das imaxes para aqueles que saísen ou a censurar as persoas que non queran para cumprir a lei de protección de datos.
+
+* __Produto central__: O produto central é unificando os servizos nunha única web, está se adapta ao tamaño da pantalla(ordenador, tablet e móbil), para que os usuarios(os que casan) consulten prezos e poidan saber a información de contacto das empresas(fotógrafos, floristas, decoradores ou os que ofrecen os lugares para a cerimonia). Mentres estes últimos tratan de chamar a atención dos usuarios para que compren o seu servizo. 
+* __Produto aumentado__: Aquí varia dependendo de se es unha empresa ou usuario.
+  * Empresa: Durante os 10 días iniciais terán unha subscrición Pro(ten máis visibilidade, posibilidade de incluir vídeos e maior tamaño de poñer fotos) gratuíta cun soporte para axudar nos 10 días.
+  * Usuario: Se un servizo fallase a última hora, se busca un substituto con urxencia para esta situación. 
+* __Valor engadido__: Aquí varia dependendo de se es unha empresa ou usuario.
+  *   Para eas empresas son eses 10 día da proba gratuíta sen necesidade de gastar nada.
+  *   Para os clientes son un 5% de desconto para os servizos.
+* __Utilidade__: Realizar compras dos servizos mencionados previamente nunha única páxina web, ademais de mostrar probas de traballos previos.
+se pode xestionar todo de forma online e ademais mostra probas de traballos previos.
+
 
 > _EXPLICACIÓN_: Define o producto central, o valor engadido e a utilidade. Se se ogrecen productos aumentados, indicalo tamén.
 
@@ -64,7 +74,7 @@ O motivo de porqué facer este proxecto é pola dificultade de encontrar ás per
 1. __Debilidades__: Nova empresa sen estar consolidada e necesidade de terceiros para captar a atención dos usuarios.
 2. __Amenzas__: Competencia con Bodas.net páxina cun gran número de usuarios e empresas que traballan con ela.
 3. __Fortalezas__: Non hai un local físico, prezos máis baratos para os clientes que queran chamar a atención de persoas que se casen.
-4. __Oportunidades__: Persoas que non queran gastar tanto nunha subscrición e ao ter menos empresas todas terán inicialmente menos competidores. Ademais de que se mostran todos os traballos previos realizados por estes.
+4. __Oportunidades__: Persoas que non queran gastar tanto nunha subscrición e ao ter menos empresas todas terán inicialmente menos competidores, incluíndo unha subscrición para os primeiros 10 días con soporte para que poidan iniciar con maior visibilidade inicial. Ademais de que se mostran todos os traballos previos realizados por estes.
 
 
 
@@ -82,11 +92,15 @@ O motivo de porqué facer este proxecto é pola dificultade de encontrar ás per
 
 ### 2.3- Segmento de clientes
 
-Esto vai dirixido a persoas que se casan e as empresas que organizan estas vodas, en principio vai dirixido a persoas de España unicamente.
+Isto vai dirixido a persoas que se casan e as empresas que organizan estas vodas, en principio vai dirixido a persoas de España unicamente.
 
-A segemntación sería:
-1. Usuarios: Persoas entre 20 e 45 anos principalmente, que son os que se van a querer casar con outra persoa(non necesarimante usuario). O número estimado é entre 160 mil e 180 mil vodas anuais. 
-2. Clientes: Empresas que organizan estes eventos e a cantidade de cliente se pode estimar que se 50 000 están na actual páxina de webs utilizada(Bodas.net) para as vodas ese sería a cantidade de posibles proveedores que realizan vodas ou participan dalgunha forma.
+A segementación sería:
+1. Usuarios: Persoas entre 20 e 50 anos principalmente, que son os que se van a querer casar con outra persoa(non necesariamente usuario). O número de persoas que se casan en España son aproximadamente 170 mil persoas que se estima que entre un 45% e 55% dos novios pasan por Bodas.net, que é a competencia. Esta información é de unha [noticia](https://www.viaempresa.cat/es/bodas-net-la-casa-de-las-novias_11770_102.html) de 2015 pero tendo en conta que o número de persoas que empregan Internet para organizar a voda agora é aínda maior, esa cifra serve para saber unha cantidade aproximada de cantas persoas hai(probablemente aumentase).
+
+
+2. Clientes: Empresas que organizan estes eventos ofrecendo distintos tipos de servizos nupciais. A cantidade de clientes que ten a competencia principal(Bodas.net) son de máis de  65 mil provedores. Esta información aparece na súa web [Bodas.net](https://www.bodas.net/)
+
+
 
 
 > _EXPLICACIÓN_: Neste apartado debes indicar a quen irá dirixido o negocio, os potenciales clientes, respostando as seguinte pregunta: ¿A quen está dirixido?
@@ -98,14 +112,17 @@ A segemntación sería:
 
 ### 2.4- Competencia
 
-O competidor é Bodas.net con o maior de número de proveedores e usuairos que empregan esta, tendo aproximadamente 50 000 clientes(proveedores) en España e 800 000 en todo o mundo xa que traballan en varios paises.
-A maior diferencia que temos é que podemos consultar o número de vodas realizadas por todo os que contraten calquera servicio como son: fotógrafos, decoradores e lugares nos cales se realizan estas vodas.
+O competidor é Bodas.net con o maior de número de provedores e usuarios que empregan esta, tendo aproximadamente 65 mil clientes(provedores) en España segundo a súa web principal[Bodas.net](https://www.bodas.net/) que aquí aparecen os provedores en España.
+
+A maior diferencia que temos é que podemos consultar o número de vodas realizadas por todo os que contraten calquera servicio como son: fotógrafos, decoradores e lugares nos cales se realizan estas vodas. Ademais de contar con prezos máis económicos e cun plan para os clientes de 10 días cun soporte para que se adapten á web, contando con vantaxes do plan Pro como maior visibilidade.
+
+Os usuarios que a competencia ten son de 50% de 170 mil aproximadamente das persoas que se casan en España, por tanto falamos dun mínimo de 85 mil usuarios( que a forma de contar ao ser 2 persoas é menor desta porque unha parella pode ter un único dispositivo para ver, pero son 85 mil persoas de mínimo).
 
 > _EXPLICACIÓN_: Neste apartado deberase indicar que outras empresas operan no mercado. Que cota de mercado teñen e como están posicionadas. Existencia de productos/servizos substitutivos. Como están posicionados.
 
 ### 2.5- Proposta de valor
 
-Se diferencia en que toda a páxina vai de forma fluida e con información real de todas as vodas que se realicen mostrando mínimo unha imaxe ou video por cada voda verificada que se realizase. Con precios algo máis asequibles para os proveedores que realizan estas ceremonias, sendo este o motivo principal para que decidan comprar este servicio de subscrición.
+Se diferencia en que toda a páxina vai de forma fluida e con información real de todas as vodas que se realicen mostrando mínimo unha imaxe ou vídeo por cada voda verificada que se realizase. Con precios algo máis asequibles para os provedores que realizan estas cerimonias, sendo este o motivo principal para que decidan comprar este servicio de subscrición.
 
 > _EXPLICACIÓN_: **Apartado fundamental.**
 >
@@ -118,7 +135,7 @@ Se diferencia en que toda a páxina vai de forma fluida e con información real 
 
 A decisión foi a de unha SL(Socieadade Limitada), un dos motivos e para protexer o patrimonio das debedas que se poidan dar con terceiros.
 Outra das razóns é porque da unha boa imaxe comercial e desta forma poden aparecer máis socios e incluso clientes(empresas dedicadas a facer algo nas vodas).
-Gracias a ley "Crea e crece" se pode iniciar con 1€, aunque se destina o 20% do beneficio a reserva legal ata alcanzar os 3 000€ xunto o capital social.
+Gracias a lei "Crea e crece" se pode iniciar con 1€, aunque se destina o 20% do beneficio a reserva legal ata alcanzar os 3 000€ xunto o capital social.
 
 > _EXPLICACIÓN_: Neste apartado deberedes indicar a forma xurídica: autónomo, soc. Cooperativa, SL,.. Explicando (nun par de frases) por que escolledes esta forma
 
@@ -129,7 +146,9 @@ Necesitamos inicialmente:
 1. Equipos informáticos: __1 400 €__
 2. Mobiliario ergonómico: __140 €__
 3. Rexistro da marca: __128 €__
+4. Marketing para posicionamento inicial: __600€__
 
+__Investimento Total: 2268€__
 
 > _EXPLICACIÓN_: Neste apartado idicaremos o investimentos, aínda que sexa, só unha enumeración de todo o que necesitan (locais, infraestruturas, equipos, suministros, mobiliario...) cuantificando cada elemento.
 
@@ -140,15 +159,15 @@ Custos fixos mensuais:
   2. O dominio da web: __5€/mes__
   3. Cuota de Administrador da SL: __300€/mes__
   4. Licencias de software: __14€/mes__
-  5. Marketing dixital: __300€/mes__
-  6. Xestoría: __100€/mes__
+  5. Xestoría: __100€/mes__
+  6. Salario do persoal: __1500 €/mes__
+  7. Marketing: __300€__
 
-__Custos Totais Mensuais: 769€/mes__
+__Custos Totais Mensuais: 2269€/mes__
 
 Custos variables:
- 1. IVA:21%
- 2. Imposto Sociedades: 15% nos primeiros 2 anos do beneficio neto.
- 3. Comisión por cada subscrición : 1.5%
+ 1. Imposto Sociedades: 15% nos primeiros 2 anos do beneficio neto.
+ 2. Comisión por cada subscrición : 1.5%
 
 > > _EXPLICACIÓN_: Neste apartado idicaremos o invertimento
 >
@@ -157,17 +176,18 @@ Custos variables:
 
 #### 2.7.2- Ingresos
 
-1. Sen subscrición: Tendo como limite un total de 3 fotos por traballo. Non ten acceso a publicar videos.
-2. Subscrición Básica Mensual: Límite de 5 fotos por voda e posibilidade de subir un único video de máximo 30 segundos. __30 €/mes__
+1. Sen subscrición: Tendo como limite un total de 3 fotos por traballo. Non ten acceso a publicar vídeos.
+2. Subscrición Básica Mensual: Límite de 5 fotos por voda e posibilidade de subir un único vídeo de máximo 30 segundos. __30 €/mes__
 3. Subscrición Básica Anual: Igual que a básica mensual pero con un desconto de 25%. __270 €/ano__
-4. Subscrición Pro Mensual: Límite de 25 fotos por voda e posibilidade de subir un único video de máximo 8 minutos. Ser o primeiro resultado que aparezca cando se busca algo. __150 €/mes__
+4. Subscrición Pro Mensual: Límite de 25 fotos por voda e posibilidade de subir un único vídeo de máximo 8 minutos. Ser o primeiro resultado que aparezca cando se busca algo. __150 €/mes__
 5. Subscrición Pro Anual: Igual que a pro mensual pero con un desconto de 25%. __1350 €/ano__
 
 Prevision de ventas realizadas no ano 1:
 - Os 3 meses inicias: __300 €/mes__
-- Os no 6º mes: __1200 €/mes__
-- Ventas ao finalizar o primeiro ano: __2100 €/mes__
-- Ventas anuais: __14 000 €/ano__
+- Do 4º mes ao 6º: __1200 €/mes__
+- Do 7º mes ao 9º: __2250 €/mes__
+- Do 10º mes ao 12º: __3000 €/mes__
+- Ventas do primeiro ano: __19 950 €/ano__
 
 > _EXPLICACIÓN_: Neste apartado indicarase unha previsión de ventas e unha política de prezos. Isto implicar apuntar unha previsión de ventas e unha política de prezos.
 
@@ -186,7 +206,12 @@ Ante calquera problema de datos que ocurra de que se eliminase a información te
 
 #### 2.8.2 - Viabilidade económica
 
-Se 27 empresas contrata o servicio básico mensual ou 6 contratan a subscrición pro poderemos cubrir os custos sen ningún tipo de problema e a partir deste punto calquera subscrición a maiores xa daría beneficios.
+Tendo en conta que o tamaño de clientes é dun total de 65 mil para cubrir os custos necesitarasé do seguinte:
+* Con subscricións básicas un total de 76 empresas(provedores) para cubrir os custos mensuais o que representa un total de 0.11% do total das empresas que hai.
+* Con subscrición Pro sería un total de 16 empresas en total comprando o plan Pro. Esto representa un 0.02% do mercado.
+
+O investimento inicial é dun total de 2268 € o que non é un precio moi elevado polo que ao finalizar o ano se amortizará.
+Esperase que os 6 meses iniciais haxa perdidas pero que ao rematar o ano xeraría 3000 €/mes, que cubre os custos e da beneficio. Rematando cun total de 19 950 €/ano que é lixeiramente inferior os custos totais do ano.
 
 > _EXPLICACIÓN_: Neste subapartado deberás defender con datos a viabilidade da realización do proyecto, para elo debes indicar os custos e investimentos:
 
