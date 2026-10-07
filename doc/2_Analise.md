@@ -45,10 +45,10 @@ O proxecto é unha páxina web onde as persoas que se van casar consultan distin
 
 ## 3- Tipos de usuarios
 
-__Usuario anónimo__: Trátase das persoas que acceden á páxina sen iniciar sesión. Os permisos que ten son para buscar distintos servizos buscando se o precisan e non poden facer nada máis.
-__Usuario rexistrado__: Son usuarios que se rexistran ou inician sesión. Estes teñen os mesmos permisos que os anónimos pero ademais poden xestionar o seu perfil e realizar pagos.
-__Empresa__: Estes rexístranse e subscriben á web e poden realizar cambios no seu perfil para atraer a atención dos usuarios. Poden cambiar a descrición e/ou engadir imaxes e vídeos dependendo da subscrición que teñan, ademais de poder xestionar os prezos do servizo que ofrecen.
-__Administrador__: Trátase da persoa que ten acceso total á web, esta persoa pode modificar ou eliminar contas se fixera falta. Pode consultar información dos usuarios e clientes excepto o contrasinal.
+- **Usuario anónimo**: Trátase das persoas que acceden á páxina sen iniciar sesión. Os permisos que ten son para buscar distintos servizos buscando se o precisan e non poden facer nada máis.
+- **Usuario rexistrado**: Son usuarios que se rexistran ou inician sesión. Estes teñen os mesmos permisos que os anónimos pero ademais poden xestionar o seu perfil e realizar pagos.
+- **Empresa**: Estes rexístranse e subscriben á web e poden realizar cambios no seu perfil para atraer a atención dos usuarios. Poden cambiar a descrición e/ou engadir imaxes e vídeos dependendo da subscrición que teñan, ademais de poder xestionar os prezos do servizo que ofrecen.
+- **Administrador**: Trátase da persoa que ten acceso total á web, esta persoa pode modificar ou eliminar contas se fixera falta. Pode consultar información dos usuarios e clientes excepto o contrasinal.
 
 > *EXPLICACION* Describir os tipos de usuario que poderán acceder ao noso sistema. Habitualmente os tipos de usuario veñen definidos polas funcionalidades ás cales teñen acceso. En termos xerais existen moitos grupos de usuarios: anónimos, novos, rexistrados, bloqueados, confirmados, verificados, administradores, etc.
 >
