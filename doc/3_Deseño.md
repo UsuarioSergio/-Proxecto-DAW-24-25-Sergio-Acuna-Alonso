@@ -5,37 +5,64 @@
   - [2- Casos de uso](#2--casos-de-uso)
   - [3- Diagrama de Base de Datos](#3--diagrama-de-base-de-datos)
   - [4- Deseño de interface de usuarios](#4--deseño-de-interface-de-usuarios)
+    - [Páxina inicial](#páxina-inicial)
+    - [Páxina cando estás dentro do servizo a comprar](#páxina-cando-estás-dentro-do-servizo-a-comprar)
+    - [Páxina do cliente(provedor) para ver o perfil e modificalo](#páxina-do-clienteprovedor-para-ver-o-perfil-e-modificalo)
 
-> *EXPLICACIÓN:* Este documento inclúe os diferentes diagramas, esquemas e deseños que axuden a describir mellor o [nome do proxecto] detallando os seus compoñentes, funcionalidades, bases de datos e interface.
 
 ## 1- Diagrama da arquitectura
 
-> *EXPLICACIÓN:* Incluír os diagramas de arquitectura que representen de forma gráfica a aplicación, os seus compoñentes e a súa interrelación: front-end, back-end, bases de datos, nube, microservizos, etc.
+
+```mermaid
+graph TD
+    subgraph Usuarios["Usuarios / Clientes"]
+        UI["UI / Vistas<br/>(Noivos / Provedores)"]:::frontend
+        Tecnologias["HTML5, CSS3, JavaScript"]:::frontend
+        Tecnologias --- UI
+    end
+
+    subgraph Servidor["BACK-END (PHP)"]
+        Auth["Autenticación e Sesións"]:::backend
+        Catalogo["Xestor Catálogo e Filtros"]:::backend
+        Limites_Media["Control de Límites dos arquivos multimedia(número imaxes e videos)"]:::backend
+        Stripe["Forma de pago<br/>(Stripe PHP)"]:::backend
+        
+        Auth --- Catalog
+        Catalogo --- Limites_Media
+        Limites_Media --- Stripe
+    end
+
+    subgraph Infraestrutura["INFRAESTRUTURA EXTERNA"]
+        DB[("Base de Datos MariaDB<br/>- Usuarios<br/>- Plans<br/>- Multimedia")]:::database
+        StripeAPI{{"API Stripe<br/>(Checkout / Pagos)"}}:::external
+    end
+
+    %% Relacións
+    Usuarios -- "HTTP / HTTPS<br/>(Peticións GET/POST - Respostas JSON/HTML)" --> Servidor
+    Servidor -- "Consultas SQL" --> DB
+    Servidor -- "Peticións REST API" --> StripeAPI
+```
 
 ## 2- Casos de uso
 
-> *EXPLICACIÓN:* Facer os diagramas de casos de uso que representen como as persoas usuarias interaccionan co sistema.
->
->Deben incluírse o(s) tipo(s) de usuario implicados en cada caso de uso.
+![Caso de Uso Arosa Vodas](img/Arosa_Vodas_casos_uso.png)
 
 ## 3- Diagrama de Base de Datos
 
-> *EXPLICACIÓN:* Neste apartado incluiranse os diagramas relacionados coa Base de Datos:
->
-> - Modelo Entidade/relación
-> - Modelo relacional
->
-> Pódese entregar a captura do phpMyAdmin se se emprega MariaDB como Modelo relacional.
+![Modelo Entidade Relación](img/base_datos_deseño.png)
 
 ## 4- Deseño de interface de usuarios
 
-> *EXPLICACIÓN:* Neste apartado deben incluírse unha mostra representativan dos mockups da aplicación. Estes mockups deben incluír todas as vistas da aplicación, é dicir, todas as páxinas diferentes que unha persoa usuaria (de calquera tipo) vai poder ver. Tamén se debe incluír información de como navegar dunha ventá a outra.
->
-> Os mockups axudan no deseño da aplicación. Poden facerse á man, cunha aplicación ou a través dunha web do estilo: diagrams Un mockup permite ver como se verá unha páxina concreta dunha aplicación web. O deseño de mockups axuda a:
->
-> - Avanzar moi rápido na parte frontend: ao ter os mockups realizados, permite saber que elementos vai ter cada vista e onde colocalos.
-> - Visualizar a información que vai a ser necesaria mostrar. Sabendo con que información imos traballar e sabendo a información que necesitamos mostrar, podemos organizar os datos dunha forma axeitada para gardalos na base de datos.
->
-> Se temos as ideas máis claras do noso proxecto podemos sustituir os mockups por prototipos.
->
+### Páxina inicial
+
+![Modelo Entidade Relación](img/Arosa_Vodas_Pagina_1.png)
+
+### Páxina cando estás dentro do servizo a comprar
+
+![Modelo Entidade Relación](img/Arosa_Vodas_Pagina_2.png)
+
+### Páxina do cliente(provedor) para ver o perfil e modificalo
+
+![Modelo Entidade Relación](img/Arosa_Vodas_Pagina_3.png)
+
 [**<-Anterior**](../../README.md)
