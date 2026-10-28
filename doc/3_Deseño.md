@@ -51,6 +51,6 @@ graph TD
 
 ## 4- Deseño de interface de usuarios
 
-[Anteproyecto](./Proxecto(1).fig)
+[Figma do proxecto](./Proxecto(1).fig)
 
 [**<-Anterior**](../../README.md)
