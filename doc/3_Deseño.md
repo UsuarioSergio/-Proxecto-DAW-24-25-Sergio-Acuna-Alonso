@@ -51,5 +51,6 @@ graph TD
 
 ## 4- Deseño de interface de usuarios
 
+![Diseño de figma](Proxecto (1).fig)
 
 [**<-Anterior**](../../README.md)
