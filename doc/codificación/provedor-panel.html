@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Provedores - Arosa Vodas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <!-- Header / Navbar Principal -->
+    <header class="navbar-dashboard">
+        <div class="nav-container">
+            <div class="brand-group">
+                <a href="index.html" class="logo">💍 Arosa Vodas</a>
+                <span class="role-badge">Provedor</span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="provedores.html" class="nav-link">Catálogo</a>
+                <a href="#" class="nav-link active">O Meu Panel</a>
+                <div class="user-profile-menu">
+                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=100&q=80" alt="Avatar Provedor" class="user-avatar">
+                    <span class="user-name">Fotografía Arosa S.L.</span>
+                    <a href="login.html" class="btn-logout" title="Pechar sesión">Sair 🚪</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contido Principal do Panel -->
+    <main class="dashboard-main container">
+
+        <!-- Banner Superior de Estado da Subscrición -->
+        <section class="subscription-banner">
+            <div class="subscription-info">
+                <div class="plan-tag-wrapper">
+                    <span class="plan-tag">Plan Profesional Activo</span>
+                    <span class="renewal-info">Renovación automática: 15/12/2026</span>
+                </div>
+                <h2>Xestión do Perfil e Catalogo de Productos</h2>
+                <p>Estás utilizando <strong>8 de 20 imaxes</strong> e <strong>1 de 3 vídeos</strong> permitidos no teu plan actual.</p>
+            </div>
+            <div class="subscription-actions">
+                <a href="rexistro.html" class="btn-secondary">Cambiar de Plan</a>
+            </div>
+        </section>
+
+        <!-- Graella Principal de Dúas Columnas -->
+        <div class="dashboard-grid">
+
+            <!-- Columna Esquerda: Formularios de Crear / Modificar Servizo -->
+            <section class="panel-card form-card">
+                <div class="card-header">
+                    <h3 id="form-title">➕ Engadir Novo Servizo ou Producto</h3>
+                    <p class="card-subtitle">Completa os datos para publicar un novo paquete no catálogo público de Arosa Vodas.</p>
+                </div>
+
+                <form action="#" method="POST" class="panel-form" id="service-form">
+                    
+                    <div class="form-group">
+                        <label for="servizo-nome">Nome do Servizo / Producto *</label>
+                        <input type="text" id="servizo-nome" name="servizo-nome" placeholder="Ej. Reportaxe Fotográfica Completa + Dron" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="servizo-categoria">Categoría *</label>
+                            <select id="servizo-categoria" name="servizo-categoria" required>
+                                <option value="fotografia" selected>📸 Fotografía e Vídeo</option>
+                                <option value="pazos">🏰 Pazos e Espazos</option>
+                                <option value="catering">💐 Catering e Banquetes</option>
+                                <option value="musica">🎵 Música e Animación</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="servizo-precio">Prezo Base (€) *</label>
+                            <input type="number" id="servizo-precio" name="servizo-precio" placeholder="850" min="0" step="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servizo-desc

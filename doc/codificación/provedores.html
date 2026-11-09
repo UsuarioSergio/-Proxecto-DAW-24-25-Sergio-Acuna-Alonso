@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Provedores - Arosa Vodas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Arosa Vodas</a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="provedores.html" class="active">Provedores</a>
+                <a href="login.html" class="btn-secondary">Iniciar Sesión</a>
+                <a href="rexistro.html" class="btn-primary">Rexistrarse</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cabeceira do Catálogo -->
+    <section class="catalog-header">
+        <div class="container">
+            <h1>Atopa os Mellores Provedores para a túa Voda</h1>
+            <p>Filtra por categoría, localización ou servizos e ponte en contacto directo cos profesionais da Ría de Arousa.</p>
+        </div>
+    </section>
+
+    <!-- Sección de Filtros e Listado de Provedores -->
+    <section class="container section catalog-section">
+        
+        <!-- Panel de Filtros (Esquerda) -->
+        <aside class="filters-sidebar">
+            <h3>Filtrar Provedores</h3>
+            
+            <div class="filter-group">
+                <label for="search-input">Buscar por nome</label>
+                <input type="text" id="search-input" placeholder="Ej. Pazo, Fotografía...">
+            </div>
+
+            <div class="filter-group">
+                <label>Categorías</label>
+                <div class="checkbox-list">
+                    <label><input type="checkbox" checked> Pazos e Espazos</label>
+                    <label><input type="checkbox" checked> Fotografía e Vídeo</label>
+                    <label><input type="checkbox" checked> Catering e Banquetes</label>
+                    <label><input type="checkbox" checked> Música e Animación</label>
+                    <label><input type="checkbox" checked> Floristería e Decoración</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label for="location">Localización</label>
+                <select id="location">
+                    <option value="">Todas as zonas</option>
+                    <option value="vilagarcia">Vilagarcía de Arousa</option>
+                    <option value="cambados">Cambados</option>
+                    <option value="o-grove">O Grove</option>
+                    <option value="sanxenxo">Sanxenxo</option>
+                </select>
+            </div>
+
+            <button class="btn-primary btn-full">Aplicar Filtros</button>
+        </aside>
+
+        <!-- Graella de Tarxetas de Provedores (Dereita) -->
+        <main class="providers-grid">
+
+            <!-- Tarxeta 1 -->
+            <article class="provider-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80');">
+                    <span class="badge">Destacado</span>
+                </div>
+                <div class="card-body">
+                    <span class="category-tag">Pazos e Espazos</span>
+                    <h2>Pazo de Arosa</h2>
+                    <p class="location-text">📍 Vilagarcía de Arousa</p>
+                    <p class="description">Espazo exclusivo con xardines históricos e vistas á ría para celebracións inesquecibles.</p>
+                    <div class="card-footer">
+                        <span class="rating">⭐ 4.9 (28 opinións)</span>
+                        <a href="#" class="btn-outline-dark">Ver Perfil</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tarxeta 2 -->
+            <article class="provider-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80');">
+                </div>
+                <div class="card-body">
+                    <span class="category-tag">Fotografía e Vídeo</span>
+                    <h2>Arousa Wedding Studio</h2>
+                    <p class="location-text">📍 Cambados</p>
+                    <p class="description">Reportaxes fotográficas naturais e documentais para capturar cada emoción do teu día.</p>
+                    <div class="card-footer">
+                        <span class="rating">⭐ 5.0 (14 opinións)</span>
+                        <a href="#" class="btn-outline-dark">Ver Perfil</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tarxeta 3 -->
+            <article class="provider-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80');">
+                </div>
+                <div class="card-body">
+                    <span class="category-tag">Catering e Banquetes</span>
+                    <h2>Catering Ría de Arousa</h2>
+                    <p class="location-text">📍 O Grove</p>
+                    <p class="description">Especialistas en mariscos frescos e alta cociña galega adaptada a vodas de calquera tamaño.</p>
+                    <div class="card-footer">
+                        <span class="rating">⭐ 4.8 (32 opinións)</span>
+                        <a href="#" class="btn-outline-dark">Ver Perfil</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tarxeta 4 -->
+            <article class="provider-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80');">
+                </div>
+                <div class="card-body">
+                    <span class="category-tag">Música e Animación</span>
+                    <h2>Son Arosa Events</h2>
+                    <p class="location-text">📍 Sanxenxo</p>
+                    <p class="description">DJ profesional, iluminación espectacular e música en directo para animar o baile final.</p>
+                    <div class="card-footer">
+                        <span class="rating">⭐ 4.7 (19 opinións)</span>
+                        <a href="#" class="btn-outline-dark">Ver Perfil</a>
+                    </div>
+                </div>
+            </article>
+
+        </main>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Arosa Vodas. Proxecto Desenvolvemento de Aplicacións Web (DAW).</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Términos e Condicións</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

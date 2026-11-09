@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Arosa Vodas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <a href="index.html" class="logo">Arosa Vodas</a>
+            <h2>Benvido de novo</h2>
+            <p>Introduce os teus datos para acceder á túa conta</p>
+        </div>
+
+        <form action="#" method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@arosavodas.com" required>
+            </div>
+
+            <div class="form-group">
+                <div class="label-wrapper">
+                    <label for="password">Contrasinal</label>
+                    <a href="#" class="forgot-link">Esqueciches o contrasinal?</a>
+                </div>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-primary btn-large btn-full">Iniciar Sesión</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Aínda non tes conta? <a href="rexistro.html">Rexistrate aquí</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
