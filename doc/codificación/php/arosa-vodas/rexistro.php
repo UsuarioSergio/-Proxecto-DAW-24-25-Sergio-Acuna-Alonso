@@ -8,26 +8,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body class="auth-body">
-
     <div class="auth-container auth-container-wide">
         <div class="auth-header">
-            <a href="index.html" class="logo">Arosa Vodas</a>
-            <h2>Crea a túa conta</h2>
-            <p>Suma a túa experiencia ou atopa os mellores servizos para a túa voda</p>
+            <a href="index.php" class="logo">ðŸ’ Arosa Vodas</a>
+            <h2>Crea a tÃºa conta</h2>
+            <p>RexÃ­strate como parella ou como provedor de servizos</p>
         </div>
 
-        <form action="#" method="POST" class="auth-form">
-            <!-- Tipo de Actor -->
+        <form action="acciones/procesar_rexistro.php" method="POST" class="auth-form">
             <div class="form-group">
                 <label>Quero rexistrarme como:</label>
                 <div class="radio-selector">
                     <label class="radio-card">
                         <input type="radio" name="user_type" value="parella" checked onclick="toggleRoleFields('parella')">
-                        <span>Parella / Usuario</span>
+                        <span>ðŸ’‘ Parella / Usuario</span>
                     </label>
                     <label class="radio-card">
                         <input type="radio" name="user_type" value="provedor" onclick="toggleRoleFields('provedor')">
-                        <span>Cliente (Provedor)</span>
+                        <span>ðŸ¢ Cliente (Provedor)</span>
                     </label>
                 </div>
             </div>
@@ -39,77 +37,69 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Correo electrónico</label>
+                    <label for="email">Correo electrÃ³nico</label>
                     <input type="email" id="email" name="email" placeholder="contacto@empresa.com" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="tlf">Teléfono</label>
-                    <input type="tel" id="tlf" name="tlf" placeholder="1234567" required>
                 </div>
             </div>
 
-            <!-- Campo exclusivo para Parellas: Data da voda -->
-            <div id="couple-fields" class="form-group">
-                <label for="fecha_voda">Data na que vos casades 💍</label>
-                <input type="date" id="fecha_voda" name="fecha_voda">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="telefono">TelÃ©fono de contacto</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" required>
+                </div>
+
+                <div class="form-group" id="couple-fields">
+                    <label for="fecha_voda">Data na que vos casades ðŸ’</label>
+                    <input type="date" id="fecha_voda" name="fecha_voda">
+                </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="password">Contrasinal</label>
-                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    <input type="password" id="password" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
                 </div>
 
                 <div class="form-group">
                     <label for="confirm_password">Confirmar contrasinal</label>
-                    <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
                 </div>
             </div>
 
-            <!-- Sección de Subscrición (Obrigatorio para Provedores) -->
             <div id="subscription-section" class="subscription-wrapper" style="display: none;">
-                <h3>Contratar un tipo de subscrición</h3>
-                <p class="section-desc">Selecciona o plan para xestionar o teu perfil e subir arquivos multimedia:</p>
-                
+                <h3>Contratar un tipo de subscriciÃ³n</h3>
                 <div class="plans-grid">
                     <label class="plan-card">
                         <input type="radio" name="plan" value="basico" checked>
-                        <div class="plan-content">
-                            <strong>Plan Básico</strong>
-                            <span class="price">0€ / mes</span>
-                            <small>Ata 5 fotos e 1 vídeo</small>
+                        <div>
+                            <strong>Plan BÃ¡sico</strong><br>
+                            <span style="color:var(--primary); font-weight:bold;">0â‚¬ / mes</span><br>
+                            <small style="color:var(--text-muted);">Ata 5 fotos e 1 vÃ­deo</small>
                         </div>
                     </label>
 
                     <label class="plan-card">
                         <input type="radio" name="plan" value="pro">
-                        <div class="plan-content">
-                            <strong>Plan Profesional</strong>
-                            <span class="price">19.99€ / mes</span>
-                            <small>Galería ilimitada e destacado</small>
+                        <div>
+                            <strong>Plan Profesional</strong><br>
+                            <span style="color:var(--primary); font-weight:bold;">19.99â‚¬ / mes</span><br>
+                            <small style="color:var(--text-muted);">Ata 20 fotos e destacado</small>
                         </div>
                     </label>
                 </div>
-            </div>
-
-            <div class="form-group checkbox-group">
-                <input type="checkbox" id="terms" required>
-                <label for="terms">Acepto os <a href="#">Términos e Condicións</a> e a <a href="#">Política de Privacidade</a>.</label>
             </div>
 
             <button type="submit" class="btn-primary btn-large btn-full">Completar Rexistro</button>
         </form>
 
         <div class="auth-footer">
-            <p>Xa tes unha conta? <a href="login.html">Inicia sesión</a></p>
+            <p>Xa tes conta? <a href="login.php">Inicia sesiÃ³n</a></p>
         </div>
     </div>
 
     <script>
         function toggleRoleFields(role) {
             const isProvider = role === 'provedor';
-            // Se é provedor amósase a subscrición e ocúltase a data; se é parella ao revés.
             document.getElementById('subscription-section').style.display = isProvider ? 'block' : 'none';
             document.getElementById('couple-fields').style.display = isProvider ? 'none' : 'block';
         }
