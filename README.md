@@ -34,6 +34,33 @@ As tecnoloxías que empregaranse serán:
 O metodo empregado será con Docker para despregar de forma fácil tanto PHP como a base de datos, e para acceder será a través do navegador web.
 
 
+Para acceder ao proxecto explicarei a forma de facelo a través dunha maquina virtual de debian.
+
+Primeiro instalaremos php e docker:
+sudo apt update
+sudo apt install -y git php php-mysql php-curl php-mbstring docker.io docker-compose
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+
+
+Despois clonamos este proxecto con:
+git clone https://github.com/UsuarioSergio/-Proxecto-DAW-24-25-Sergio-Acuna-Alonso.git
+
+Nos movemos a carperta de doc/codificación/php/arosa-vodas:
+cd -Proxecto-DAW-24-25-Sergio-Acuna-Alonso/doc/codificación/php/arosa-vodas
+
+Logo levantamos o docker para ver a páxina e darnos permisos ao cartafol de subidas:
+mkdir -p uploads
+sudo chown -R www-data:www-data uploads
+docker-compose up -d
+
+Aquí executaremos o database.sql
+docker exec -i arosa_vodas_db mysql -u root -proot_password < database.sql
+
+Para rematar iremos ao navegador da maquina virtual e pondremos o seguinte:
+http://localhost:8080
+
 ## Uso
 
 O seu uso é buscar en función do que necesites: un decorador, fotografo... Poderás filtrar estes parámetros igual que ordenar dependendo da calificación que teñan. Unha vez decidad que queres controtar podes pagar para comprar o servicio. E en caso de que seas unha empresa que quere promocionarse ten que estar suscrita con calquer plan e publicar na súa perfil os traballos realizados con fotos e videos.

@@ -10,9 +10,9 @@
 <body class="auth-body">
     <div class="auth-container auth-container-wide">
         <div class="auth-header">
-            <a href="index.php" class="logo">ðŸ’ Arosa Vodas</a>
-            <h2>Crea a tÃºa conta</h2>
-            <p>RexÃ­strate como parella ou como provedor de servizos</p>
+            <a href="index.php" class="logo">Arosa Vodas</a>
+            <h2>Crea a túa conta</h2>
+            <p>Rexístrate como parella ou como provedor de servizos</p>
         </div>
 
         <form action="acciones/procesar_rexistro.php" method="POST" class="auth-form">
@@ -21,11 +21,11 @@
                 <div class="radio-selector">
                     <label class="radio-card">
                         <input type="radio" name="user_type" value="parella" checked onclick="toggleRoleFields('parella')">
-                        <span>ðŸ’‘ Parella / Usuario</span>
+                        <span>Parella / Usuario</span>
                     </label>
                     <label class="radio-card">
                         <input type="radio" name="user_type" value="provedor" onclick="toggleRoleFields('provedor')">
-                        <span>ðŸ¢ Cliente (Provedor)</span>
+                        <span>Cliente (Provedor)</span>
                     </label>
                 </div>
             </div>
@@ -37,7 +37,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Correo electrÃ³nico</label>
+                    <label for="email">Correo electrónico</label>
                     <input type="email" id="email" name="email" placeholder="contacto@empresa.com" required>
                 </div>
             </div>
@@ -57,24 +57,24 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="password">Contrasinal</label>
-                    <input type="password" id="password" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
                 </div>
 
                 <div class="form-group">
                     <label for="confirm_password">Confirmar contrasinal</label>
-                    <input type="password" id="confirm_password" name="confirm_password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
                 </div>
             </div>
 
             <div id="subscription-section" class="subscription-wrapper" style="display: none;">
-                <h3>Contratar un tipo de subscriciÃ³n</h3>
+                <h3>Contratar un tipo de subscrición</h3>
                 <div class="plans-grid">
                     <label class="plan-card">
                         <input type="radio" name="plan" value="basico" checked>
                         <div>
-                            <strong>Plan BÃ¡sico</strong><br>
-                            <span style="color:var(--primary); font-weight:bold;">0â‚¬ / mes</span><br>
-                            <small style="color:var(--text-muted);">Ata 5 fotos e 1 vÃ­deo</small>
+                            <strong>Plan Básico</strong><br>
+                            <span style="color:var(--primary); font-weight:bold;">0€ / mes</span><br>
+                            <small style="color:var(--text-muted);">Ata 5 fotos e 1 vídeo</small>
                         </div>
                     </label>
 
@@ -82,7 +82,7 @@
                         <input type="radio" name="plan" value="pro">
                         <div>
                             <strong>Plan Profesional</strong><br>
-                            <span style="color:var(--primary); font-weight:bold;">19.99â‚¬ / mes</span><br>
+                            <span style="color:var(--primary); font-weight:bold;">19.99€ / mes</span><br>
                             <small style="color:var(--text-muted);">Ata 20 fotos e destacado</small>
                         </div>
                     </label>
@@ -93,7 +93,7 @@
         </form>
 
         <div class="auth-footer">
-            <p>Xa tes conta? <a href="login.php">Inicia sesiÃ³n</a></p>
+            <p>Xa tes conta? <a href="login.php">Inicia sesión</a></p>
         </div>
     </div>
 

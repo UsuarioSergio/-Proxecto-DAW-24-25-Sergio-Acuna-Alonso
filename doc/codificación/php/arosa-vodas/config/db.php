@@ -15,6 +15,6 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (\PDOException $e) {
-    die("Erro de conexiÃ³n coa base de datos: " . $e->getMessage());
+    die("Erro de conexión coa base de datos: " . $e->getMessage());
 }
 ?>

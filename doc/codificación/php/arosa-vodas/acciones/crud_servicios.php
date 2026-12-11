@@ -1,93 +1,194 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once '../config/db.php';
 require_once '../includes/auth_check.php';
 requerirCliente();
 
-$idCliente = $_SESSION['actor_id'];
-$accion    = $_POST['accion'] ?? $_GET['accion'] ?? '';
+$idCliente = (int) $_SESSION['actor_id'];
+$accion = $_POST['accion'] ?? ($_GET['accion'] ?? '');
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($accion === 'crear' || $accion === 'editar')) {
-    $titulo      = trim($_POST['servizo-nome']);
-    $idProducto  = intval($_POST['servizo-categoria']);
-    $precio      = floatval($_POST['servizo-precio']);
-    $descripcion = trim($_POST['servizo-desc']);
-    $idServicio  = intval($_POST['servizo_id'] ?? 0);
+$esAjax = (isset($_POST['ajax']) && $_POST['ajax'] === '1')
+    || (isset($_GET['ajax']) && $_GET['ajax'] === '1')
+    || (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest');
 
-    if ($accion === 'crear') {
-        $stmtLim = $pdo->prepare("
-            SELECT ts.max_fotos,
-                   (SELECT COUNT(*) FROM Multimedia m
-                    INNER JOIN Servicios s ON m.id_servicio = s.id_servicio
-                    WHERE s.id_cliente = ?) AS fotos_usadas
-            FROM Suscripcion sub
-            INNER JOIN TipoSuscripcion ts ON sub.id_tipo = ts.id_tipo
-            WHERE sub.id_cliente = ? AND sub.estado = 'activa'
+$responder = function (bool $ok, string $mensaje, string $redirectUrl = '../panel-provedor.php', array $extra = [], int $status = 200) use ($esAjax) {
+    if ($esAjax) {
+        http_response_code($status);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(array_merge(['ok' => $ok, 'mensaje' => $mensaje], $extra));
+        exit;
+    }
+    header("Location: $redirectUrl");
+    exit;
+};
+
+/* ==========================================================================
+   LISTAR SERVIZOS DO PROVEDOR (PARA ACTUALIZAR PANEL POR AJAX)
+   ========================================================================== */
+if ($accion === 'listar') {
+    $stmt = $pdo->prepare("
+        SELECT s.*, p.nombre_categoria, m.url_archivo
+        FROM Servicios s
+        INNER JOIN Productos p ON s.id_producto = p.id_producto
+        LEFT JOIN Multimedia m ON s.id_servicio = m.id_servicio AND m.es_portada = TRUE
+        WHERE s.id_cliente = ?
+        ORDER BY s.creado_en DESC
+    ");
+    $stmt->execute([$idCliente]);
+    $servicios = $stmt->fetchAll();
+
+    $responder(true, 'Listaxe actualizada.', '../panel-provedor.php', ['servicios' => $servicios]);
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    $responder(false, 'Método non permitido.', '../panel-provedor.php', [], 405);
+}
+
+/* ==========================================================================
+   BORRAR SERVIZO
+   ========================================================================== */
+if ($accion === 'borrar') {
+    $idServicio = (int) ($_POST['id'] ?? ($_GET['id'] ?? 0));
+    if ($idServicio <= 0) {
+        $responder(false, 'ID de servizo non válido.', '../panel-provedor.php', [], 400);
+    }
+
+    $stmtCheck = $pdo->prepare("SELECT id_servicio FROM Servicios WHERE id_servicio = ? AND id_cliente = ?");
+    $stmtCheck->execute([$idServicio, $idCliente]);
+    if (!$stmtCheck->fetch()) {
+        $responder(false, 'Non tes permiso para eliminar este servizo.', '../panel-provedor.php', [], 403);
+    }
+
+    $pdo->beginTransaction();
+    try {
+        $pdo->prepare("DELETE FROM Multimedia WHERE id_servicio = ?")->execute([$idServicio]);
+        $pdo->prepare("DELETE FROM Servicios WHERE id_servicio = ? AND id_cliente = ?")->execute([$idServicio, $idCliente]);
+        $pdo->commit();
+        $responder(true, 'Servizo eliminado correctamente.', '../panel-provedor.php');
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        $responder(false, 'Erro ao eliminar o servizo.', '../panel-provedor.php', [], 500);
+    }
+}
+
+/* ==========================================================================
+   CREAR OU EDITAR SERVIZO
+   ========================================================================== */
+$titulo      = trim($_POST['servizo-nome'] ?? '');
+$idProducto  = (int) ($_POST['servizo-categoria'] ?? 0);
+$precio      = isset($_POST['servizo-precio']) ? (float) $_POST['servizo-precio'] : -1;
+$descripcion = trim($_POST['servizo-desc'] ?? '');
+$idServicio  = (int) ($_POST['servizo_id'] ?? 0);
+
+if ($titulo === '' || $idProducto <= 0 || $precio < 0 || $descripcion === '') {
+    $responder(false, 'Completa todos os campos obrigatorios do servizo.', '../panel-provedor.php', [], 400);
+}
+
+if ($accion === 'crear') {
+    $stmtSub = $pdo->prepare("
+        SELECT ts.max_fotos
+        FROM Suscripcion sub
+        INNER JOIN TipoSuscripcion ts ON sub.id_tipo = ts.id_tipo
+        WHERE sub.id_cliente = ? AND sub.estado = 'activa'
+        LIMIT 1
+    ");
+    $stmtSub->execute([$idCliente]);
+    $sub = $stmtSub->fetch();
+    $maxFotos = $sub ? (int) $sub['max_fotos'] : 0;
+
+    $stmtCount = $pdo->prepare("SELECT COUNT(*) FROM Servicios WHERE id_cliente = ?");
+    $stmtCount->execute([$idCliente]);
+    $actuales = (int) $stmtCount->fetchColumn();
+
+    if ($maxFotos > 0 && $actuales >= $maxFotos) {
+        $responder(
+            false,
+            'Alcanzaches o límite máximo de servizos/imaxes do teu plan.',
+            '../panel-provedor.php?erro=limite_plan_superado',
+            [],
+            403
+        );
+    }
+
+    $pdo->beginTransaction();
+    try {
+        $stmtIns = $pdo->prepare("
+            INSERT INTO Servicios (id_cliente, id_producto, titulo, descripcion, precio, creado_en)
+            VALUES (?, ?, ?, ?, ?, NOW())
         ");
-        $stmtLim->execute([$idCliente, $idCliente]);
-        $limites = $stmtLim->fetch();
+        $stmtIns->execute([$idCliente, $idProducto, $titulo, $descripcion, $precio]);
+        $nuevoId = (int) $pdo->lastInsertId();
 
-        if ($limites && $limites['fotos_usadas'] >= $limites['max_fotos']) {
-            header("Location: ../panel-provedor.php?erro=limite_plan_superado");
-            exit();
-        }
-    }
-
-    $rutaArchivo = null;
-    if (isset($_FILES['servizo-files']) && $_FILES['servizo-files']['error'] === UPLOAD_ERR_OK) {
-        $ext = strtolower(pathinfo($_FILES['servizo-files']['name'], PATHINFO_EXTENSION));
-        $nombreFinal = uniqid('media_') . '.' . $ext;
-        if (move_uploaded_file($_FILES['servizo-files']['tmp_name'], '../uploads/' . $nombreFinal)) {
-            $rutaArchivo = 'uploads/' . $nombreFinal;
-        }
-    }
-
-    if ($accion === 'crear') {
-        $pdo->beginTransaction();
-        $stmt = $pdo->prepare("INSERT INTO Servicios (id_cliente, id_producto, titulo, descripcion, precio) VALUES (?, ?, ?, ?, ?)");
-        $stmt->execute([$idCliente, $idProducto, $titulo, $descripcion, $precio]);
-        $nuevoId = $pdo->lastInsertId();
-
-        $urlPortada = $rutaArchivo ?? 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80';
-        $stmtMedia = $pdo->prepare("INSERT INTO Multimedia (id_servicio, tipo, url_archivo, es_portada) VALUES (?, 'imagen', ?, TRUE)");
-        $stmtMedia->execute([$nuevoId, $urlPortada]);
+        gardarPortadaSeExiste($pdo, $nuevoId, $_FILES['servizo-files'] ?? null);
         $pdo->commit();
 
-        header("Location: ../panel-provedor.php?msg=creado");
-    } else {
-        $stmt = $pdo->prepare("UPDATE Servicios SET id_producto=?, titulo=?, descripcion=?, precio=? WHERE id_servicio=? AND id_cliente=?");
-        $stmt->execute([$idProducto, $titulo, $descripcion, $precio, $idServicio, $idCliente]);
-
-        if ($rutaArchivo) {
-            $stmtMedia = $pdo->prepare("UPDATE Multimedia SET url_archivo=? WHERE id_servicio=? AND es_portada=TRUE");
-            $stmtMedia->execute([$rutaArchivo, $idServicio]);
-        }
-        header("Location: ../panel-provedor.php?msg=editado");
+        $responder(true, 'Servizo creado correctamente.', '../panel-provedor.php', ['id_servicio' => $nuevoId]);
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        $responder(false, 'Erro ao gardar o novo servizo.', '../panel-provedor.php', [], 500);
     }
-    exit();
 }
 
-if ($accion === 'borrar' && isset($_GET['id'])) {
-    $idServicio = intval($_GET['id']);
-
-    $stmtImg = $pdo->prepare("
-        SELECT m.url_archivo FROM Multimedia m
-        INNER JOIN Servicios s ON m.id_servicio = s.id_servicio
-        WHERE s.id_servicio = ? AND s.id_cliente = ?
-    ");
-    $stmtImg->execute([$idServicio, $idCliente]);
-    $archivos = $stmtImg->fetchAll();
-
-    foreach ($archivos as $arc) {
-        if (strpos($arc['url_archivo'], 'uploads/') === 0 && file_exists('../' . $arc['url_archivo'])) {
-            unlink('../' . $arc['url_archivo']);
-        }
+if ($accion === 'editar') {
+    if ($idServicio <= 0) {
+        $responder(false, 'Servizo non válido para editar.', '../panel-provedor.php', [], 400);
     }
 
-    $stmtDel = $pdo->prepare("DELETE FROM Servicios WHERE id_servicio = ? AND id_cliente = ?");
-    $stmtDel->execute([$idServicio, $idCliente]);
+    $stmtCheck = $pdo->prepare("SELECT id_servicio FROM Servicios WHERE id_servicio = ? AND id_cliente = ?");
+    $stmtCheck->execute([$idServicio, $idCliente]);
+    if (!$stmtCheck->fetch()) {
+        $responder(false, 'Non tes permiso para editar este servizo.', '../panel-provedor.php', [], 403);
+    }
 
-    header("Location: ../panel-provedor.php?msg=borrado");
-    exit();
+    $pdo->beginTransaction();
+    try {
+        $stmtUpd = $pdo->prepare("
+            UPDATE Servicios
+            SET id_producto = ?, titulo = ?, descripcion = ?, precio = ?
+            WHERE id_servicio = ? AND id_cliente = ?
+        ");
+        $stmtUpd->execute([$idProducto, $titulo, $descripcion, $precio, $idServicio, $idCliente]);
+
+        gardarPortadaSeExiste($pdo, $idServicio, $_FILES['servizo-files'] ?? null);
+        $pdo->commit();
+
+        $responder(true, 'Servizo actualizado correctamente.', '../panel-provedor.php', ['id_servicio' => $idServicio]);
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        $responder(false, 'Erro ao actualizar o servizo.', '../panel-provedor.php', [], 500);
+    }
 }
-?>
+
+$responder(false, 'Acción non recoñecida.', '../panel-provedor.php', [], 400);
+
+function gardarPortadaSeExiste(PDO $pdo, int $idServicio, ?array $archivo): void
+{
+    if (!$archivo || empty($archivo['name']) || (int) $archivo['error'] !== UPLOAD_ERR_OK) {
+        return;
+    }
+
+    $extension = strtolower(pathinfo($archivo['name'], PATHINFO_EXTENSION));
+    $permitidas = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+    if (!in_array($extension, $permitidas, true)) {
+        return;
+    }
+
+    $carpetaUploads = dirname(__DIR__) . '/uploads';
+    if (!is_dir($carpetaUploads)) {
+        mkdir($carpetaUploads, 0775, true);
+    }
+
+    $nomeArquivo = 'srv_' . $idServicio . '_' . uniqid('', true) . '.' . $extension;
+    $rutaFisica = $carpetaUploads . '/' . $nomeArquivo;
+    $rutaWeb = 'uploads/' . $nomeArquivo;
+
+    if (move_uploaded_file($archivo['tmp_name'], $rutaFisica)) {
+        $pdo->prepare("UPDATE Multimedia SET es_portada = FALSE WHERE id_servicio = ?")->execute([$idServicio]);
+        $pdo->prepare("
+            INSERT INTO Multimedia (id_servicio, url_archivo, tipo, es_portada)
+            VALUES (?, ?, 'imaxen', TRUE)
+        ")->execute([$idServicio, $rutaWeb]);
+    }
+}

@@ -1,0 +1,65 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos e Condicións - Arosa Vodas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.php" class="logo">💍 Arosa Vodas</a>
+            <nav class="nav-links">
+                <a href="index.php">Inicio</a>
+                <a href="provedores.php">Provedores</a>
+                <?php if (isset($_SESSION['actor_id'])): ?>
+                    <?php if (($_SESSION['actor_rol'] ?? '') === 'cliente'): ?>
+                        <a href="panel-provedor.php" class="btn-primary">O Meu Panel</a>
+                    <?php endif; ?>
+                    <a href="acciones/logout.php" class="btn-logout">Sair</a>
+                <?php else: ?>
+                    <a href="login.php" class="btn-secondary">Iniciar Sesión</a>
+                    <a href="rexistro.php" class="btn-primary">Rexistrarse</a>
+                <?php endif; ?>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="margin:40px auto;">
+        <div style="background:white; border:1px solid var(--border); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow);">
+            <h1 style="margin-bottom:16px;">Términos e Condicións</h1>
+            <p style="color:var(--text-muted); margin-bottom:20px;">Última actualización: 2026 · Proxecto DAW Arosa Vodas</p>
+
+            <h3 style="margin:20px 0 8px;">1. Obxecto da plataforma</h3>
+            <p style="margin-bottom:14px;">Arosa Vodas é un directorio e punto de encontro dixital para conectar parellas que organizan a súa voda con profesionais e provedores de servizos da comarca da Ría de Arousa.</p>
+
+            <h3 style="margin:20px 0 8px;">2. Contas de Parellas e Provedores</h3>
+            <p style="margin-bottom:14px;">Cada usuario comprométese a facilitar información veraz no seu rexistro e a manter a confidencialidade das súas credenciais de acceso. Os provedores son responsables da veracidade dos prezos, descricións e arquivos multimedia publicados nos seus servizos.</p>
+
+            <h3 style="margin:20px 0 8px;">3. Subscricións de Provedores</h3>
+            <p style="margin-bottom:14px;">Os provedores poden operar baixo o Plan Básico ou o Plan Profesional segundo os límites de publicación e posicionamento vixentes no seu perfil.</p>
+
+            <h3 style="margin:20px 0 8px;">4. Valoracións e Reseñas</h3>
+            <p>As reseñas publicadas polas parellas deben basearse en experiencias reais e manter un ton respectuoso. A plataforma resérvase o dereito a retirar contidos ofensivos ou fraudulentos.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Arosa Vodas. Proxecto Desenvolvemento de Aplicacións Web (DAW).</p>
+            <div class="footer-links">
+                <a href="index.php">Inicio</a>
+                <a href="privacidade.php">Política de Privacidade</a>
+                <a href="cookies.php">Política de Cookies</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
