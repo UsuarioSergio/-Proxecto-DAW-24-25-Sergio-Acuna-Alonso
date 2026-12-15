@@ -56,7 +56,7 @@ sudo chown -R www-data:www-data uploads
 docker-compose up -d
 
 Aquí executaremos o database.sql
-docker exec -i arosa_vodas_db mysql -u root -proot_password < database.sql
+docker exec -i arosa_vodas_db mysql -u root < database.sql
 
 Para rematar iremos ao navegador da maquina virtual e pondremos o seguinte:
 http://localhost:8080
