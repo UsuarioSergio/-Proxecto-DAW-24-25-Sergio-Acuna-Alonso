@@ -1,0 +1,52 @@
+services:
+  arosa.web:
+    image: php:8.2-apache
+    container_name: arosa_vodas_web
+    network_mode: "service:mysql"
+    volumes:
+      - .:/var/www/html
+      - arosa-socket:/tmp/mysql-socket
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: bash -c "docker-php-ext-install pdo pdo_mysql && ln -sf /tmp/mysql-socket/mysqld.sock /tmp/mysql.sock && apache2-foreground"
+
+  mysql:
+    image: mysql:8.0
+    container_name: arosa_vodas_db
+    restart: always
+    ports:
+      - "8080:80"
+      - "8000:8081"
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: arosa_vodas
+      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+    volumes:
+      - arosa-mysql:/var/lib/mysql
+      - arosa-socket:/var/run/mysqld
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 5
+      timeout: 5s
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: arosa_vodas_pma
+    network_mode: "service:mysql"
+    environment:
+      PMA_HOST: 127.0.0.1
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 0
+      APACHE_PORT: 8081
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  arosa-mysql:
+    driver: local
+  arosa-socket:
+    driver: local
