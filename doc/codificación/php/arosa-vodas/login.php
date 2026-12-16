@@ -1,187 +1,82 @@
 <?php
-require_once 'config/db.php';
-require_once 'includes/auth_check.php';
-requerirCliente();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-$idCliente = (int) $_SESSION['actor_id'];
+// Se hai unha sesión activa a rediriximos
+if (isset($_SESSION['actor_id'], $_SESSION['actor_rol'])) {
+    if ($_SESSION['actor_rol'] === 'cliente') {
+        header('Location: panel-provedor.php');
+        exit();
+    }
+    header('Location: provedores.php');
+    exit();
+}
 
-$stmtSub = $pdo->prepare("
-    SELECT sub.*, ts.nombre_plan, ts.max_fotos, ts.max_videos
-    FROM Suscripcion sub
-    INNER JOIN TipoSuscripcion ts ON sub.id_tipo = ts.id_tipo
-    WHERE sub.id_cliente = ? AND sub.estado = 'activa'
-");
-$stmtSub->execute([$idCliente]);
-$sub = $stmtSub->fetch() ?: [
-    'nombre_plan' => 'Sen plan activo',
-    'max_fotos' => 0,
-    'max_videos' => 0,
-    'fecha_fin' => date('Y-m-d')
+$erro = $_GET['erro'] ?? '';
+$rexistroOk = isset($_GET['rexistro']) && $_GET['rexistro'] === 'ok';
+
+$mensaxesErro = [
+    'credenciais_invalidas' => 'O correo, o teléfono ou o contrasinal non son correctos.',
+    'acceso_denegado' => 'Debes iniciar sesión para acceder a esa sección.',
 ];
-
-$categorias = $pdo->query("SELECT * FROM Productos")->fetchAll();
-
-$stmtSrv = $pdo->prepare("
-    SELECT s.*, p.nombre_categoria, m.url_archivo
-    FROM Servicios s
-    INNER JOIN Productos p ON s.id_producto = p.id_producto
-    LEFT JOIN Multimedia m ON s.id_servicio = m.id_servicio AND m.es_portada = TRUE
-    WHERE s.id_cliente = ?
-    ORDER BY s.creado_en DESC
-");
-$stmtSrv->execute([$idCliente]);
-$servicios = $stmtSrv->fetchAll();
-
-$fotosUsadas = count($servicios);
 ?>
 <!DOCTYPE html>
 <html lang="gl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Provedores - Arosa Vodas</title>
+    <title>Iniciar sesión | Arosa Vodas</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="dashboard-body">
-    <header class="navbar">
-        <div class="nav-container">
-            <div class="brand-group">
-                <a href="index.php" class="logo">💍 Arosa Vodas</a>
-                <span class="role-badge">Provedor</span>
-            </div>
-            <nav class="nav-links">
-                <a href="index.php">Inicio</a>
-                <a href="provedores.php">Catálogo</a>
-                <a href="panel-provedor.php" class="active">O Meu Panel</a>
-                <div class="user-profile-menu">
-                    <span class="user-name"><?= htmlspecialchars($_SESSION['actor_nombre'] ?? '') ?></span>
-                    <a href="acciones/logout.php" class="btn-logout">Sair</a>
-                </div>
-            </nav>
-        </div>
-    </header>
+<body class="auth-body">
 
-    <main class="container">
-        <section class="subscription-banner">
-            <div>
-                <div class="plan-tag-wrapper">
-                    <span class="plan-tag"><?= htmlspecialchars($sub['nombre_plan']) ?> Activo</span>
-                    <span class="renewal-info">
-                        Renovación: <?= date('d/m/Y', strtotime($sub['fecha_fin'])) ?>
-                    </span>
-                </div>
-                <h2>Xestión do Perfil e Catálogo</h2>
-                <p style="font-size:0.9rem; color:var(--text-muted);">
-                    Estás utilizando <strong><?= $fotosUsadas ?> de <?= (int) $sub['max_fotos'] ?> imaxes/servizos</strong> permitidos.
-                </p>
-            </div>
-        </section>
-
-        <div id="panel-alert">
-            <?php if (isset($_GET['erro']) && $_GET['erro'] === 'limite_plan_superado'): ?>
-                <div style="background:#fff5f5; color:#c53030; border:1px solid #feb2b2; padding:15px; border-radius:8px; margin-bottom:20px;">
-                    ⚠️ Alcanzaches o límite máximo do teu plan.
-                </div>
-            <?php endif; ?>
+    <main class="auth-container">
+        <div class="auth-header">
+            <a href="index.php" class="logo">Arosa Vodas</a>
+            <h1 style="margin-top: 12px; font-size: 1.8rem;">Iniciar sesión</h1>
+            <p>Accede á túa conta de parella ou provedor en Arosa Vodas.</p>
         </div>
 
-        <div class="dashboard-grid">
-            <section class="panel-card">
-                <div class="card-header">
-                    <h3 id="form-title">➕ Engadir Novo Servizo</h3>
-                </div>
+        <?php if ($rexistroOk): ?>
+            <div style="background-color: #f0fff4; color: #276749; border: 1px solid #c6f6d5; padding: 12px 14px; border-radius: var(--radius); margin-bottom: 18px; font-size: 0.9rem;">
+                Conta creada correctamente! Xa podes iniciar sesión cos teus datos.
+            </div>
+        <?php endif; ?>
 
-                <form action="acciones/crud_servicios.php" method="POST" enctype="multipart/form-data" class="panel-form" id="service-form">
-                    <input type="hidden" name="accion" id="form-accion" value="crear">
-                    <input type="hidden" name="servizo_id" id="servizo-id" value="">
+        <?php if ($erro !== '' && isset($mensaxesErro[$erro])): ?>
+            <div style="background-color: #fff5f5; color: #e53e3e; border: 1px solid #fed7d7; padding: 12px 14px; border-radius: var(--radius); margin-bottom: 18px; font-size: 0.9rem;">
+                <?= htmlspecialchars($mensaxesErro[$erro], ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
 
-                    <div class="form-group">
-                        <label for="servizo-nome">Título do Servizo *</label>
-                        <input type="text" id="servizo-nome" name="servizo-nome" required>
-                    </div>
+        <form action="acciones/procesar_login.php" method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@correo.com" required autocomplete="email">
+            </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="servizo-categoria">Categoría *</label>
-                            <select id="servizo-categoria" name="servizo-categoria" required>
-                                <?php foreach ($categorias as $cat): ?>
-                                    <option value="<?= (int) $cat['id_producto'] ?>"><?= htmlspecialchars($cat['nombre_categoria']) ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="600 600 600" required autocomplete="tel">
+            </div>
 
-                        <div class="form-group">
-                            <label for="servizo-precio">Prezo Base (€) *</label>
-                            <input type="number" id="servizo-precio" name="servizo-precio" min="0" step="0.01" required>
-                        </div>
-                    </div>
+            <div class="form-group">
+                <label for="password">Contrasinal</label>
+                <input type="password" id="password" name="password" placeholder="O contrasinal" required autocomplete="current-password">
+            </div>
 
-                    <div class="form-group">
-                        <label for="servizo-desc">Descripción *</label>
-                        <textarea id="servizo-desc" name="servizo-desc" rows="4" required></textarea>
-                    </div>
+            <button type="submit" class="btn-primary btn-full">Entrar</button>
+        </form>
 
-                    <div class="form-group">
-                        <label for="servizo-files">Imaxe de Portada</label>
-                        <div class="dropzone">
-                            <p>📤 Selecciona unha imaxe (JPG, PNG)</p>
-                            <input type="file" id="servizo-files" name="servizo-files" class="file-input-hidden" accept="image/*">
-                        </div>
-                    </div>
-
-                    <div style="display:flex; gap:10px; margin-top:20px;">
-                        <button type="submit" class="btn-primary">Gardar Servizo</button>
-                        <button type="button" id="btn-reset-form" class="btn-secondary">Cancelar / Novo</button>
-                    </div>
-                </form>
-            </section>
-
-            <section class="panel-card">
-                <div class="card-header">
-                    <h3>📋 Servizos Publicados (<?= $fotosUsadas ?>)</h3>
-                </div>
-
-                <div class="services-wrapper">
-                    <?php if (empty($servicios)): ?>
-                        <p style="color:var(--text-muted); font-size:0.9rem;">Aínda non publicaches ningún servizo.</p>
-                    <?php else: ?>
-                        <?php foreach ($servicios as $srv): ?>
-                            <?php $srvJson = htmlspecialchars(json_encode($srv, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP), ENT_QUOTES, 'UTF-8'); ?>
-                            <article class="service-item" data-service-id="<?= (int) $srv['id_servicio'] ?>">
-                                <div class="service-thumb" style="background-image: url('<?= htmlspecialchars($srv['url_archivo'] ?? '') ?>');"></div>
-                                <div class="service-info">
-                                    <span style="font-size:0.7rem; color:var(--primary); font-weight:700; text-transform:uppercase;">
-                                        <?= htmlspecialchars($srv['nombre_categoria']) ?>
-                                    </span>
-                                    <h4><?= htmlspecialchars($srv['titulo']) ?></h4>
-                                    <p style="font-weight:700; color:var(--primary-dark);"><?= number_format((float) $srv['precio'], 2, ',', '.') ?> €</p>
-                                    <p style="font-size:0.8rem; color:var(--text-muted);"><?= htmlspecialchars($srv['descripcion']) ?></p>
-                                </div>
-                                <div class="service-actions">
-                                    <button type="button" class="btn-icon btn-edit-service" data-service="<?= $srvJson ?>">✏️ Editar</button>
-                                    <button type="button" class="btn-icon btn-delete-service" data-id="<?= (int) $srv['id_servicio'] ?>" style="color:#c53030;">🗑️ Borrar</button>
-                                </div>
-                            </article>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </div>
-            </section>
+        <div class="auth-footer">
+            <p>Aínda non tes conta? <a href="rexistro.php">Rexístrate aquí</a></p>
+            <p style="margin-top: 10px;"><a href="index.php" style="color: var(--text-muted); font-weight: 500;">← Volver ao inicio</a></p>
         </div>
     </main>
 
-    <?php include 'includes/footer.php'; ?>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('btn-reset-form')?.addEventListener('click', () => {
-                document.getElementById('form-title').textContent = '➕ Engadir Novo Servizo';
-                document.getElementById('form-accion').value = 'crear';
-                document.getElementById('servizo-id').value = '';
-                document.getElementById('service-form').reset();
-            });
-        });
-    </script>
-    <script src="js/app.js"></script>
 </body>
 </html>
